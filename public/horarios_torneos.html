@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios y Torneos | Portal Tutor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos de la página */
+        .content-container { padding: 50px 5%; max-width: 900px; margin: 0 auto; }
+        .tutor-navbar { background-color: var(--color-primario); color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .tutor-navbar nav ul { list-style: none; display: flex; align-items: center; }
+        .tutor-navbar nav ul li { margin-left: 1.5rem; }
+        .tutor-navbar nav ul li a { color: white; text-decoration: none; padding: 0.5rem 0.75rem; transition: color 0.3s; }
+        .tutor-navbar nav ul li a:hover, .tutor-navbar nav ul li a.active { color: var(--color-acento); }
+
+        /* Estilos del Contenido */
+        .card-large { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 30px; text-align: left; border-left: 5px solid var(--color-acento); }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .data-table th, .data-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #f0f0f0; }
+        .data-table th { background-color: var(--color-fondo); color: var(--color-primario); font-weight: 600; }
+    </style>
+</head>
+<body>
+    
+    <header class="tutor-navbar">
+        <div class="logo"><span>⚽ Portal de Tutores</span></div>
+        <nav>
+            <ul>
+                <li><a href="portal_tutor.html">Inicio</a></li>
+                <li><a href="perfil_jugador.html">Perfil y Progreso</a></li>
+                <li><a href="pagos.html">Pagos y Facturas</a></li>
+                <li><a href="tienda.html">Tienda de Uniformes</a></li>
+                <li><a href="horarios_torneos.html" class="active">Horarios y Torneos</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-container">
+        <h1>Calendario de la Categoría [Sub-14]</h1>
+        <p>Consulta los horarios de entrenamientos y el calendario de partidos oficiales y amistosos.</p>
+        
+        <div class="card-large">
+            <h3>Próximo Partido Oficial (Torneo Nacional)</h3>
+            <p><strong>Fecha:</strong> Sábado 2 de Diciembre</p>
+            <p><strong>Hora:</strong> 10:00 AM</p>
+            <p><strong>Lugar:</strong> Estadio Olímpico Nacional</p>
+        </div>
+
+        <h3 style="margin-top: 30px;">Horario Semanal de Entrenamientos</h3>
+        <table class="data-table">
+            <thead>
+                <tr><th>Día</th><th>Hora</th><th>Lugar</th><th>Entrenador</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Martes</td><td>4:00 PM - 6:00 PM</td><td>Cancha Principal</td><td>Coach José</td></tr>
+                <tr><td>Jueves</td><td>4:00 PM - 6:00 PM</td><td>Cancha Auxiliar</td><td>Coach José</td></tr>
+                <tr><td>Viernes</td><td>4:30 PM - 6:30 PM</td><td>Gimnasio</td><td>Preparador Físico</td></tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

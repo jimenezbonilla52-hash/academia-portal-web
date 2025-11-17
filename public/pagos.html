@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagos y Facturas | Portal Tutor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos del Tutor Navbar (AÑADIDOS) */
+        .tutor-navbar {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tutor-navbar nav ul {
+            list-style: none; /* CLAVE: Quita las viñetas */
+            display: flex; /* CLAVE: Pone los elementos en línea */
+            align-items: center;
+        }
+        
+        .tutor-navbar nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        .tutor-navbar nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 0.75rem;
+            transition: color 0.3s;
+        }
+        
+        .tutor-navbar nav ul li a:hover, .tutor-navbar nav ul li a.active {
+            color: var(--color-acento);
+        }
+        
+        /* Estilos del Contenido de la Página */
+        .content-container { padding: 50px 5%; max-width: 1000px; margin: 0 auto; }
+        .card-large { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+            margin-bottom: 30px; 
+            border-left: 5px solid var(--color-acento); /* Estilo visual */
+        }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .data-table th, .data-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #f0f0f0; }
+        .data-table th { background-color: var(--color-fondo); color: var(--color-primario); font-weight: 600; }
+        .status-paid { color: #4CAF50; font-weight: bold; }
+        .status-pending { color: var(--color-acento); font-weight: bold; }
+        .btn-action-small { padding: 8px 15px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    
+    <header class="tutor-navbar">
+        <div class="logo"><span>⚽ Portal de Tutores</span></div>
+        <nav>
+            <ul>
+                <li><a href="portal_tutor.html">Inicio</a></li>
+                <li><a href="perfil_jugador.html">Perfil y Progreso</a></li>
+                <li><a href="pagos.html" class="active">Pagos y Facturas</a></li>
+                <li><a href="tienda.html">Tienda de Uniformes</a></li>
+                <li><a href="horarios_torneos.html">Horarios y Torneos</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-container">
+        <h1>Historial de Pagos y Facturación Electrónica</h1>
+        <p>Aquí podrá consultar todas las facturas generadas automáticamente y su estado de cuenta.</p>
+        
+        <div class="card-large">
+            <h3>Estado de Cuenta del Jugador</h3>
+            <p><strong>Jugador:</strong> [Nombre del Jugador] (Sub-14)</p>
+            <p style="font-size: 1.2rem; color: #F44336; font-weight: bold;">Saldo Pendiente: $150.00 USD (Mensualidad + Torneo)</p>
+            <button class="btn-action" style="margin-top: 20px;">Realizar Pago Pendiente</button>
+        </div>
+        
+        <h3 style="margin-top: 30px;">Facturas Anteriores</h3>
+        <table class="data-table">
+            <thead>
+                <tr><th>ID Factura</th><th>Concepto</th><th>Monto</th><th>Estado</th><th>Descarga</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>F-00124</td><td>Mensualidad Septiembre</td><td>$50.00</td><td><span class="status-paid">Pagado</span></td><td><a href="#" class="btn-action-small"><i class="fas fa-download"></i> PDF</a></td></tr>
+                <tr><td>F-00123</td><td>Matrícula Anual</td><td>$100.00</td><td><span class="status-paid">Pagado</span></td><td><a href="#" class="btn-action-small"><i class="fas fa-download"></i> PDF</a></td></tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

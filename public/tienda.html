@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Oficial del Club | Portal Tutor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* (Estilos de la Tienda y Navbar Omitidos por brevedad, se asume que están cargados) */
+        
+        .content-container { padding: 50px 5%; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 30px; }
+        .product-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        .product-image-container { height: 250px; background-color: #f7f7f7; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .product-card h3 { margin-top: 10px; color: var(--color-primario); font-size: 1.1rem; min-height: 35px; }
+        .product-card p.price { font-size: 1.5rem; font-weight: bold; color: var(--color-acento); margin: 5px 0 15px 0; }
+        
+        /* ---------------------------------- */
+        /* ESTILOS DEL MODAL PDP (PRODUCT DETAIL PAGE) */
+        /* ---------------------------------- */
+        .pdp-modal {
+            display: none; 
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4); 
+            padding-top: 60px;
+        }
+
+        .pdp-content {
+            background-color: #fefefe;
+            margin: 5% auto; 
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 900px;
+            border-radius: 10px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .pdp-image-area {
+            flex: 1;
+            padding: 10px;
+        }
+        
+        .pdp-details-area {
+            flex: 1;
+            text-align: left;
+            padding: 10px;
+        }
+
+        .pdp-image-area img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .pdp-close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .pdp-close:hover,
+        .pdp-close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .pdp-price {
+            font-size: 2.5rem;
+            color: var(--color-acento);
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .pdp-talla select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        
+        /* ---------------------------------- */
+        /* CARRO DE COMPRAS (SIDEBAR) ESTILOS */
+        /* ---------------------------------- */
+        .cart-sidebar {
+            height: 100%;
+            width: 380px; 
+            position: fixed;
+            z-index: 1000; 
+            top: 0;
+            right: 0;
+            background-color: white;
+            overflow-x: hidden;
+            transition: right 0.5s;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* ESTILOS DE NAVEGACIÓN TUTOR */
+        .tutor-navbar {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tutor-navbar nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tutor-navbar nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        .tutor-navbar nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 0.75rem;
+            transition: color 0.3s;
+        }
+        
+        .tutor-navbar nav ul li a:hover, .tutor-navbar nav ul li a.active {
+            color: var(--color-acento);
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="tutor-navbar">
+        <div class="logo"><span>⚽ Portal de Tutores</span></div>
+        <nav>
+            <ul>
+                <li><a href="portal_tutor.html">Inicio</a></li>
+                <li><a href="perfil_jugador.html">Perfil y Progreso</a></li>
+                <li><a href="pagos.html">Pagos y Facturas</a></li>
+                <li class="active"><a href="tienda.html" class="active">Tienda de Uniformes</a></li>
+                <li><a href="horarios_torneos.html">Horarios y Torneos</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-container">
+        <h1>Tienda Oficial del Club</h1>
+        <p style="margin-bottom: 40px;">Encuentra aquí uniformes, implementos y artículos del club con control de inventario.</p>
+        
+        <button id="openCartBtn" onclick="openNav()" class="btn-action" style="margin-bottom: 20px;">
+            <i class="fas fa-shopping-cart"></i> Ver Carrito (Simulación)
+        </button>
+
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="product-image-container">
+                    [Placeholder Franelilla Roja]
+                </div>
+                <h3>Franelilla de entrenamiento Temporada 2025</h3>
+                <p class="price">$25.00</p>
+                <button class="btn-action" style="padding: 10px 20px;" onclick="openPDP('Franelilla de entrenamiento Temporada 2025', '$25.00')">
+                    Seleccionar Talla
+                </button>
+            </div>
+            
+            <div class="product-card">
+                 <div class="product-image-container">
+                    [Uniforme de Presentación (Chándal)]
+                </div>
+                <h3>Uniforme de Presentación (Chándal)</h3>
+                <p class="price">$55.00</p>
+                 <button class="btn-action" style="padding: 10px 20px;" onclick="openPDP('Uniforme de Presentación (Chándal)', '$55.00')">
+                    Seleccionar Talla
+                </button>
+            </div>
+
+            <div class="product-card">
+                 <div class="product-image-container">
+                    [Uniforme de presentación (Azul y Short)]
+                </div>
+                <h3>Uniforme de Presentación (Kit Corto)</h3>
+                <p class="price">$45.00</p>
+                <button class="btn-action" style="padding: 10px 20px;" onclick="openPDP('Uniforme de Presentación (Kit Corto)', '$45.00')">
+                    Seleccionar Talla
+                </button>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image-container">
+                    [Mochila negra Givova 2025]
+                </div>
+                <h3>Mochila negra Givova 2025</h3>
+                <p class="price">$35.00</p>
+                <button class="btn-action" style="padding: 10px 20px;" onclick="addToCartAndOpenSidebar()">
+                    Añadir al Carrito
+                </button>
+            </div>
+
+            <div class="product-card">
+                 <div class="product-image-container">
+                    [Cinta de capitan Givova]
+                </div>
+                <h3>Cinta de Capitán Givova</h3>
+                <p class="price">$6.95</p>
+                <button class="btn-action" style="padding: 10px 20px;" onclick="addToCartAndOpenSidebar()">
+                    Añadir al Carrito
+                </button>
+            </div>
+
+             <div class="product-card">
+                 <div class="product-image-container">
+                    [Guantes Stop]
+                </div>
+                <h3>Guantes Stop</h3>
+                <p class="price">$18.95</p>
+                <button class="btn-action" style="padding: 10px 20px;" onclick="addToCartAndOpenSidebar()">
+                    Añadir al Carrito
+                </button>
+            </div>
+            
+        </div>
+    </main>
+    
+    <div id="pdpModal" class="pdp-modal">
+        <div class="pdp-content">
+            <span class="pdp-close" onclick="closePDP()">&times;</span>
+            <div class="pdp-image-area">
+                <img id="pdpImage" src="img/franela_roja_full.jpg" alt="Producto Detalle">
+            </div>
+            <div class="pdp-details-area">
+                <h2 id="pdpTitle">Franelilla de entrenamiento Temporada 2025</h2>
+                
+                <p style="color: #666; margin-bottom: 20px;">Franelilla de entrenamiento Temporada 2025 Givova.</p>
+
+                <p class="pdp-price" id="pdpPrice">$25.00</p>
+                
+                <div class="pdp-talla">
+                    <label>Talla</label>
+                    <select>
+                        <option>Elige una opción</option>
+                        <option>S (Small)</option>
+                        <option>M (Medium)</option>
+                        <option>L (Large)</option>
+                        <option>XL (Extra Large)</option>
+                    </select>
+                </div>
+                
+                <button class="btn-action" style="width: 100%; margin-top: 15px;" onclick="addToCartAndOpenSidebar()">
+                    Añadir al Carrito
+                </button>
+                <button class="btn-secondary" style="width: 100%; margin-top: 10px; background-color: #6c757d;" onclick="closePDP()">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="mySidenav" class="cart-sidebar" style="right: -380px;">
+        
+        <div class="cart-header">
+            <h2>Carrito de Compras</h2>
+            <a href="javascript:void(0)" onclick="closeNav()" style="font-size: 30px; color: #555; text-decoration: none;">&times;</a>
+        </div>
+        
+        <div style="flex-grow: 1; overflow-y: auto;">
+            <p style="padding: 20px; text-align: center;">Simulación: Ítems agregados. Ver resumen abajo.</p>
+        </div>
+
+        <div class="order-summary">
+            <h3>Resumen de la Orden</h3>
+            <table>
+                <tr><td>Subtotal (Excl. Impuesto)</td><td>$90.00</td></tr>
+                <tr><td>Impuesto (7%)</td><td>$6.30</td></tr>
+                <tr class="final-total"><td>Total de la Orden</td><td>$96.30</td></tr>
+            </table>
+            
+            <button class="btn-finalizar">Finalizar Compra</button>
+        </div>
+        
+    </div>
+    
+    <script>
+        // --- FUNCIONES DEL CARRITO (SIDEBAR) ---
+        function openNav() {
+            document.getElementById("mySidenav").style.right = "0";
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeNav() {
+            document.getElementById("mySidenav").style.right = "-380px";
+            document.body.style.overflow = 'auto';
+        }
+        
+        // --- FUNCIONES DEL MODAL PDP ---
+        function openPDP(title, price) {
+            document.getElementById("pdpModal").style.display = "block";
+            document.body.style.overflow = 'hidden'; 
+            
+            // Simulación de carga de detalles
+            document.getElementById("pdpTitle").textContent = title;
+            document.getElementById("pdpPrice").textContent = price;
+        }
+
+        function closePDP() {
+            document.getElementById("pdpModal").style.display = "none";
+            document.body.style.overflow = 'auto';
+        }
+
+        // --- LÓGICA DE FLUJO: PDP -> AÑADIR -> CARRITO ---
+        function addToCartAndOpenSidebar() {
+            // 1. Simula que el ítem fue añadido
+            console.log('Ítem añadido con éxito después de seleccionar talla.');
+
+            // 2. Cierra el modal de detalle del producto
+            closePDP(); 
+
+            // 3. Abre la barra lateral del carrito para mostrar el resultado
+            openNav();
+        }
+        
+        // Evento para cerrar el modal haciendo clic fuera de él
+        window.onclick = function(event) {
+            const modal = document.getElementById('pdpModal');
+            if (event.target == modal) {
+                closePDP();
+            }
+        }
+        
+        // LÓGICA DE APERTURA: Asigna el evento openNav() solo al botón "Ver Carrito"
+        document.addEventListener('DOMContentLoaded', () => {
+            const openBtn = document.getElementById('openCartBtn');
+            if (openBtn) {
+                openBtn.onclick = openNav;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Evaluaciones Pendientes | Coach Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos de Navegación (Reutilizados del Portal Entrenador) */
+        .coach-navbar { background-color: var(--color-primario); color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .coach-navbar nav ul { list-style: none; display: flex; align-items: center; }
+        .coach-navbar nav ul li { margin-left: 1.5rem; }
+        .coach-navbar nav ul li a { color: white; text-decoration: none; padding: 0.5rem 0.75rem; transition: color 0.3s; }
+        .coach-navbar nav ul li a:hover, .coach-navbar nav ul li a.active { color: var(--color-acento); }
+        
+        /* Estilos del Contenido Principal */
+        .content-area { padding: 3rem 5%; max-width: 1000px; margin: 30px auto; }
+        .list-panel {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .list-panel h1 {
+            border-bottom: 2px solid var(--color-acento);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .pending-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .pending-table th, .pending-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+        .pending-table th { background-color: var(--color-fondo); color: var(--color-primario); font-weight: 600; }
+        .status-overdue { color: #D8591B; font-weight: bold; }
+        .status-upcoming { color: #1565c0; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+    
+    <header class="coach-navbar">
+        <div class="logo"><span>⚽ Portal del Entrenador</span></div>
+        <nav>
+            <ul>
+                <li><a href="portal_entrenador.html">Inicio</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-area">
+        <div class="list-panel">
+            <h1><i class="fas fa-exclamation-triangle"></i> Jugadores Pendientes de Evaluación</h1>
+            <p>Lista de jugadores cuya evaluación trimestral está vencida o próxima a vencer. (4 jugadores requieren atención inmediata).</p>
+
+            <table class="pending-table">
+                <thead>
+                    <tr>
+                        <th>Nombre del Jugador</th>
+                        <th>Categoría</th>
+                        <th>Última Evaluación</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Diego Sánchez</td>
+                        <td>Sub-14</td>
+                        <td>15/10/2025</td>
+                        <td><span class="status-overdue">Vencida (1 mes)</span></td>
+                        <td><a href="Adm_jugador.html" class="btn-action" style="padding: 8px 15px;">Evaluar Ahora</a></td>
+                    </tr>
+                    <tr>
+                        <td>Sofía Gómez</td>
+                        <td>Sub-14</td>
+                        <td>01/11/2025</td>
+                        <td><span class="status-overdue">Vencida (15 días)</span></td>
+                        <td><a href="Adm_jugador.html" class="btn-action" style="padding: 8px 15px;">Evaluar Ahora</a></td>
+                    </tr>
+                    <tr>
+                        <td>Marco Díaz</td>
+                        <td>Sub-14</td>
+                        <td>10/12/2025</td>
+                        <td><span class="status-upcoming">Próxima (1 semana)</span></td>
+                        <td><a href="Adm_jugador.html" class="btn-action" style="padding: 8px 15px;">Evaluar Ahora</a></td>
+                    </tr>
+                    <tr>
+                        <td>Carlos Pérez</td>
+                        <td>Sub-14</td>
+                        <td>05/11/2025</td>
+                        <td><span class="status-overdue">Vencida (1 mes)</span></td>
+                        <td><a href="Adm_jugador.html" class="btn-action" style="padding: 8px 15px;">Evaluar Ahora</a></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="margin-top: 20px; text-align: right;">
+                 <a href="portal_entrenador.html" style="color: var(--color-primario); font-weight: bold;">Volver al Dashboard</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

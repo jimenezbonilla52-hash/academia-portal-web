@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal del Entrenador | Adm Jugadores y Evaluaciones</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos de Navegación */
+        .coach-navbar {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .coach-navbar nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .coach-navbar nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        .coach-navbar nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 0.75rem;
+            transition: color 0.3s;
+        }
+        
+        .coach-navbar nav ul li a:hover, .coach-navbar nav ul li a.active {
+            color: var(--color-acento);
+        }
+        
+        .coach-welcome {
+            padding: 4rem 5%;
+            background-color: white;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .coaching-area {
+            padding: 3rem 5%;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        /* Estilos de la tabla de Adm Jugador */
+        .roster-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .roster-table th, .roster-table td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+        
+        .roster-table th {
+            background-color: var(--color-fondo);
+        }
+        
+        /* Estilos de Quick Links */
+        .quick-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--color-acento);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .quick-card i {
+            font-size: 2rem;
+            color: var(--color-acento);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="coach-navbar">
+        <div class="logo"><span>⚽ Portal del Entrenador</span></div>
+        <nav>
+            <ul>
+            
+                <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="coach-welcome">
+        <h1>¡Bienvenido, Coach Juan Pérez!</h1>
+        <p>Tu rol es fundamental para acceder a la información de los jugadores y gestionar evaluaciones de la categoría **Sub-14**.</p>
+    </div>
+
+    <div class="coaching-area">
+        
+        <div class="player-list-panel">
+            <h3><i class="fas fa-clipboard-list"></i> Lista de Jugadores y Evaluaciones</h3>
+            <p style="margin-bottom: 15px;">Selecciona un jugador para ver su perfil y registrar nuevas evaluaciones.</p>
+            <table class="roster-table">
+                <thead>
+                    <tr>
+                        <th>Nombre del Jugador</th>
+                        <th>Categoría</th>
+                        <th>Última Evaluación</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Diego Sánchez</td>
+                        <td>Sub-14</td>
+                        <td>15/10/2025</td>
+                        <td><a href="Adm_jugador.html" class="btn-action" style="padding: 5px 10px; font-size: 0.8rem;">Ver/Evaluar</a></td>
+                    </tr>
+                    <tr>
+                        <td>Sofía Gómez</td>
+                        <td>Sub-14</td>
+                        <td>01/10/2025</td>
+                        <td><a href="" class="btn-action" style="padding: 5px 10px; font-size: 0.8rem;">Ver/Evaluar</a></td>
+                    </tr>
+                    <tr>
+                        <td>Carlos Pérez</td>
+                        <td>Sub-14</td>
+                        <td>05/11/2025</td>
+                        <td><a href="" class="btn-action" style="padding: 5px 10px; font-size: 0.8rem;">Ver/Evaluar</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="quick-links-panel">
+            <div class="quick-card">
+                <i class="fas fa-chart-bar"></i>
+                <h3>Evaluaciones Pendientes</h3>
+                <p>Tienes 4 evaluaciones trimestrales pendientes de completar.</p>
+                <a href="Eva_pendiente.html" class="btn-action" style="margin-top: 10px;">Completar Ahora</a>
+            </div>
+            
+            <div class="quick-card">
+                <i class="fas fa-calendar-alt"></i>
+                <h3>Ver Calendario</h3>
+                <p>Consulta los horarios de entrenamientos y torneos de la semana.</p>
+                <a href="calendario_entrenador.html" class="btn-action" style="margin-top: 10px;">Ver Horarios</a>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia de Fútbol - Club y Valores</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ESTILOS ESPECÍFICOS PARA LA PÁGINA DE INICIO */
+        .hero {
+            /* Asegúrate de tener la imagen 'soccer_hero.jpg' en /public/img/ */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../img/soccer_hero.jpg') no-repeat center center/cover;
+            color: white;
+            padding: 6rem 5%;
+            text-align: center;
+            min-height: 550px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .section-content {
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .section-content h2 {
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-content h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--color-acento);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="navbar">
+        <div class="logo">
+            <span>⚽ Club Deportivo</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">INICIO</a></li>
+                <li><a href="#quienes-somos">QUIENES SOMOS</a></li>  
+                
+                <li><a href="#contacto">CONTACTO</a></li> 
+                <li><a href="categorias.html">CATEGORÍAS</a></li>
+                
+                <li><a href="login.html" class="btn-action">INICIAR SESIÓN</a></li> 
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <h1>Formamos Jóvenes Deportistas con Principios</h1>
+        <p>Entrenamiento técnico y físico de alto nivel, promoviendo disciplina, trabajo en equipo y compromiso.</p>
+        
+        <a href="inscribir.html" class="btn-action">Inscripción</a>
+    </main>
+
+    <section id="quienes-somos" class="section-content" style="background-color: white;">
+        <h2>Nuestra Misión y Principios Fundamentales</h2>
+        
+        <p style="max-width: 900px; margin: 0 auto 3rem auto; font-size: 1.15rem; line-height: 1.8; color: #444;">
+            La Academia de Fútbol del Club tiene como objetivo formar jóvenes deportistas a través del entrenamiento técnico y físico, promoviendo valores como la disciplina, el trabajo en equipo y el compromiso.
+        </p>
+        
+        <div style="display: flex; justify-content: space-around; max-width: 900px; margin: auto;">
+            <div style="width: 30%;"><h3><i class="fas fa-book-reader"></i> Disciplina</h3></div>
+            <div style="width: 30%;"><h3><i class="fas fa-users"></i> Trabajo en Equipo</h3></div>
+            <div style="width: 30%;"><h3><i class="fas fa-heart"></i> Compromiso</h3></div>
+        </div>
+    </section>
+
+    <section id="contacto" class="section-content" style="background-color: var(--color-fondo);">
+        <h2>Contáctanos</h2>
+        <p>Para inscripciones, por favor use la sección de Categorías. Para otras consultas: contacto@academia.com</p>
+    </section>
+
+</body>
+</html>

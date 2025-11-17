@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de Entrenamientos | Entrenador</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos de Navegación (Reutilizados del Portal Entrenador) */
+        .coach-navbar { background-color: var(--color-primario); color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .coach-navbar nav ul { list-style: none; display: flex; align-items: center; }
+        .coach-navbar nav ul li { margin-left: 1.5rem; }
+        .coach-navbar nav ul li a { color: white; text-decoration: none; padding: 0.5rem 0.75rem; transition: color 0.3s; }
+        .coach-navbar nav ul li a:hover, .coach-navbar nav ul li a.active { color: var(--color-acento); }
+        
+        /* Estilos específicos de Calendario */
+        .calendar-view {
+            padding: 3rem 5%;
+            text-align: center;
+        }
+        
+        .calendar-simulation {
+            min-height: 500px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+        }
+        
+        .weekly-calendar {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            margin-top: 20px;
+        }
+        
+        .weekly-calendar th, .weekly-calendar td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .weekly-calendar th {
+            background-color: var(--color-primario);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .weekly-calendar td {
+            vertical-align: top;
+            min-height: 80px; 
+            background-color: white;
+        }
+        
+        .event-training {
+            background-color: #e3f2fd; 
+            color: #1565c0;
+            border-radius: 4px;
+            padding: 4px 8px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .event-match {
+            background-color: #ffcdd2; 
+            color: #d32f2f;
+            border-radius: 4px;
+            padding: 4px 8px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .event-meeting {
+            background-color: #fff9c4; 
+            color: #fbc02d;
+            border-radius: 4px;
+            padding: 4px 8px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="coach-navbar">
+        <div class="logo"><span>⚽ Portal del Entrenador</span></div>
+        <nav>
+            <ul>
+                <li><a href="portal_entrenador.html">Inicio</a></li>
+                <li><a href="calendario_entrenador.html" class="active">Calendario</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="calendar-view">
+        <h1><i class="fas fa-calendar-check"></i> Calendario de Entrenamientos (Sub-14)</h1>
+        <p>Aquí puedes consultar los horarios oficiales de entrenamientos, torneos y partidos de la categoría.</p>
+
+        <div class="calendar-simulation">
+            <h3 style="color: var(--color-primario); margin-bottom: 20px;">Semana del 18 al 24 de Noviembre</h3>
+            
+            <table class="weekly-calendar">
+                <thead>
+                    <tr>
+                        <th>Lunes</th>
+                        <th>Martes</th>
+                        <th>Miércoles</th>
+                        <th>Jueves</th>
+                        <th>Viernes</th>
+                        <th>Sábado</th>
+                        <th>Domingo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="event-training">4:00 PM - Táctica Defensiva</div>
+                            <div class="event-meeting">7:00 PM - Reunión Staff</div>
+                        </td>
+                        <td>
+                            <div class="event-training">4:00 PM - Fuerza y Resistencia</div>
+                        </td>
+                        <td>
+                            <div class="event-training">4:00 PM - Táctica Ofensiva</div>
+                        </td>
+                        <td>
+                            <div class="event-training">4:00 PM - Técnica Individual</div>
+                        </td>
+                        <td>
+                            <div class="event-training">4:00 PM - Repaso General</div>
+                        </td>
+                        <td>
+                            <div class="event-match">10:00 AM - Partido vs. Rayos F.C.</div>
+                        </td>
+                        <td>
+                            <div style="color: #666; font-style: italic;">Día Libre</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="margin-top: 20px; text-align: left;">
+                <button class="btn-action" style="padding: 10px 15px; background-color: #1565c0;">
+                    <i class="fas fa-edit"></i> Editar Planificación Semanal
+                </button>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

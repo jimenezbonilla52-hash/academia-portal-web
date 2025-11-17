@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión Deportiva y Calendario | Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos Específicos para el Panel de Gestión Deportiva */
+        body {
+            background-color: var(--color-fondo);
+        }
+        
+        .admin-content-full {
+            padding: 2rem 5%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        /* GRID DE CALENDARIO Y ASCENSOS */
+        .deportiva-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* Calendario grande y Ascensos pequeño */
+            gap: 30px;
+        }
+        
+        .panel-widget {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .panel-widget h3 {
+            margin-bottom: 1rem;
+            color: var(--color-primario);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        
+        /* Estilos del Calendario (Simulación) */
+        .calendar-simulation {
+            height: 500px;
+            background-color: #f7f7f7;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #aaa;
+        }
+        
+        /* Estilos de la tabla de Ascensos */
+        .ascensos-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .ascensos-table th, .ascensos-table td {
+            padding: 10px 0;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .ascensos-table th {
+            color: var(--color-acento);
+            font-weight: 600;
+        }
+        
+        /* Navegación del Administrador (Reutilizada) */
+        .admin-navbar {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-navbar nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .admin-navbar nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        .admin-navbar nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 0.75rem;
+            transition: color 0.3s;
+        }
+        
+        .admin-navbar nav ul li a:hover, .admin-navbar nav ul li a.active {
+            color: var(--color-acento);
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="admin-navbar">
+        <div class="logo">
+            <span>⚙️ Panel Administrativo</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="admin_dashboard.html">Inicio</a></li>
+                <li><a href="admin_gestion_deportiva.html" class="active">Gestión Deportiva</a></li>
+                <li><a href="admin_finanzas.html">Finanzas y Pagos</a></li>
+                <li><a href="admin_inventario.html">Inventario y Tienda</a></li>
+                <li><a href="admin_usuarios.html">Usuarios y Roles</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="admin-content-full">
+        <div class="section-header">
+            <h1>Planificación y Desarrollo de Jugadores</h1>
+            <button class="btn-action" style="padding: 10px 20px;"><i class="fas fa-calendar-plus"></i> Crear Nuevo Evento</button>
+        </div>
+        <p style="margin-bottom: 2rem;">Centralización de información sobre categorías, entrenamientos y torneos[cite: 16].</p>
+
+        <div class="deportiva-grid">
+            
+            <div class="panel-widget">
+                <h3><i class="fas fa-calendar-alt"></i> Calendario de Entrenamientos y Torneos</h3>
+                <div class="calendar-simulation">
+                    [Vista de Calendario Interactivo: Entrenamientos, Partidos, Eventos]
+                </div>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: #777;">La información se sincroniza automáticamente con el perfil de cada jugador y entrenador.</p>
+            </div>
+            
+            <div class="panel-widget">
+                <h3><i class="fas fa-level-up-alt"></i> Recomendaciones de Ascenso</h3>
+                <table class="ascensos-table">
+                    <thead>
+                        <tr>
+                            <th>Jugador</th>
+                            <th>Categoría Actual</th>
+                            <th>Recomendación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Diego Sánchez</td>
+                            <td>Sub-14</td>
+                            <td><span style="color: #0C2340;">Evaluar para Sub-16</span></td>
+                        </tr>
+                        <tr>
+                            <td>Sofía Rojas</td>
+                            <td>Sub-10</td>
+                            <td>Observación Final</td>
+                        </tr>
+                        <tr>
+                            <td>Marco Pérez</td>
+                            <td>Sub-12</td>
+                            <td>Ascenso Programado (Dic)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="btn-action" style="padding: 10px 15px; width: 100%; margin-top: 15px; background-color: #6c757d;">Gestionar Solicitudes</button>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

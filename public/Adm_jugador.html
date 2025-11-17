@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adm. Jugador | Perfil y Evaluación</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos de Navegación */
+        .coach-navbar { background-color: var(--color-primario); color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .coach-navbar nav ul { list-style: none; display: flex; align-items: center; }
+        .coach-navbar nav ul li { margin-left: 1.5rem; }
+        .coach-navbar nav ul li a { color: white; text-decoration: none; padding: 0.5rem 0.75rem; transition: color 0.3s; }
+        .coach-navbar nav ul li a:hover, .coach-navbar nav ul li a.active { color: var(--color-acento); }
+
+        .adm-content {
+            padding: 3rem 5%;
+            max-width: 1000px;
+            margin: 30px auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .adm-content h1 {
+            border-bottom: 2px solid var(--color-acento);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* VISTA DE PERFIL (VIEW MODE) */
+        #view-mode {
+            text-align: left;
+        }
+
+        .player-summary {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+        
+        .player-photo {
+            width: 120px;
+            height: 120px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+            font-size: 1.5rem;
+        }
+
+        .player-details p {
+            margin: 5px 0;
+        }
+
+        /* TABLA DE HISTORIAL */
+        .evaluation-history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .evaluation-history-table th, .evaluation-history-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .evaluation-history-table th {
+            background-color: var(--color-fondo);
+            color: var(--color-primario);
+        }
+
+        /* FORMULARIO DE EDICIÓN (EDIT MODE) */
+        #edit-mode {
+            display: none; /* OCULTO por defecto */
+        }
+
+        .evaluation-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .btn-submit {
+            background-color: #4CAF50;
+        }
+        
+        .btn-cancel {
+            background-color: #6c757d;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="coach-navbar">
+        <div class="logo"><span>⚽ Portal del Entrenador</span></div>
+        <nav>
+            <ul>
+                <li><a href="portal_entrenador.html">Inicio</a></li>
+                <li><a href="Adm_jugador.html" class="active">Jugador</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="adm-content">
+        
+        <div id="view-mode">
+            <h1><i class="fas fa-user-circle"></i> Perfil del Jugador: Diego Sánchez</h1>
+            <p>Accede a la información completa y al historial de evaluaciones de este jugador.</p>
+
+            <div class="player-summary">
+                <div class="player-photo"><i class="fas fa-futbol"></i></div>
+                <div class="player-details">
+                    <h3>Información Básica</h3>
+                    <p><strong>Categoría:</strong> Sub-14</p>
+                    <p><strong>Posición Principal:</strong> Medio Centro</p>
+                    <p><strong>Fecha Nacimiento:</strong> 15/05/2011</p>
+                    <p><strong>Promedio General (Última Eval.):</strong> 8.5 / 10</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 30px;"><i class="fas fa-history"></i> Historial de Evaluaciones</h2>
+            
+            <table class="evaluation-history-table">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th>Técnica</th>
+                        <th>Física</th>
+                        <th>Táctica</th>
+                        <th>Observaciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>15/10/2025</td>
+                        <td>Trimestral</td>
+                        <td>8/10</td>
+                        <td>9/10</td>
+                        <td>8/10</td>
+                        <td>Excelente actitud y mejora en pases largos.</td>
+                    </tr>
+                    <tr>
+                        <td>15/07/2025</td>
+                        <td>Trimestral</td>
+                        <td>7/10</td>
+                        <td>8/10</td>
+                        <td>7/10</td>
+                        <td>Necesita trabajar la presión en campo contrario.</td>
+                    </tr>
+                    </tbody>
+            </table>
+            
+            <div style="text-align: right; margin-top: 30px;">
+                <button class="btn-action" onclick="toggleEvaluationForm(true)"><i class="fas fa-pencil-alt"></i> Registrar Nueva Evaluación</button>
+            </div>
+        </div>
+        
+        
+        <div id="edit-mode">
+            <h1><i class="fas fa-edit"></i> Registrar Nueva Evaluación para Diego Sánchez</h1>
+            
+            <form>
+                <h3>Detalles de la Evaluación</h3>
+                
+                <div class="evaluation-form-grid">
+                    <div class="form-group">
+                        <label>Fecha de Evaluación:</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Evaluación:</label>
+                        <select>
+                            <option>Trimestral</option>
+                            <option>Técnica</option>
+                            <option>Física</option>
+                            <option>Táctica</option>
+                            <option>Valores</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="evaluation-form-grid">
+                    <div class="form-group">
+                        <label>Puntuación Técnica (1-10):</label>
+                        <input type="number" min="1" max="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Puntuación Física (1-10):</label>
+                        <input type="number" min="1" max="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Puntuación Táctica (1-10):</label>
+                        <input type="number" min="1" max="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nivel de Disciplina (1-10):</label>
+                        <input type="number" min="1" max="10" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Comentarios y Recomendaciones del Coach:</label>
+                    <textarea rows="5" placeholder="Escriba las observaciones detalladas del progreso del jugador..."></textarea>
+                </div>
+                
+                <div style="text-align: right;">
+                    <button type="button" class="btn-secondary btn-cancel" onclick="toggleEvaluationForm(false)"><i class="fas fa-times"></i> Cancelar</button>
+                    <button type="submit" class="btn-submit"><i class="fas fa-save"></i> Guardar Evaluación</button>
+                </div>
+            </form>
+
+        </div>
+    </main>
+    
+    <script>
+        // Función para alternar entre la vista de perfil y el formulario de evaluación
+        function toggleEvaluationForm(isEditing) {
+            const viewMode = document.getElementById('view-mode');
+            const editMode = document.getElementById('edit-mode');
+
+            if (isEditing) {
+                viewMode.style.display = 'none';
+                editMode.style.display = 'block';
+                window.scrollTo(0, 0); // Opcional: desplaza al inicio del formulario
+            } else {
+                viewMode.style.display = 'block';
+                editMode.style.display = 'none';
+            }
+        }
+        
+        // Inicializa el estado (opcional, aunque ya está en CSS)
+        document.addEventListener('DOMContentLoaded', () => {
+             document.getElementById('edit-mode').style.display = 'none';
+        });
+    </script>
+</body>
+</html>

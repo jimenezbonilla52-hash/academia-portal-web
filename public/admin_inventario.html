@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Tienda e Inventario | Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos Específicos del Panel de Inventario */
+        body {
+            background-color: var(--color-fondo);
+        }
+        
+        .admin-content-full {
+            padding: 2rem 5%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Contenedores de Gestión */
+        .management-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* Columna de Resumen de Pedidos y Columna de Inventario */
+            gap: 30px;
+            margin-bottom: 3rem;
+        }
+
+        .panel-widget {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .panel-widget h3 {
+            margin-bottom: 1rem;
+            color: var(--color-acento);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        /* Estilos de la tabla de Pedidos Recientes */
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .orders-table th, .orders-table td {
+            padding: 10px 0;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .orders-table th {
+            color: var(--color-primario);
+            font-weight: 600;
+        }
+        
+        /* Estilos de la tabla de Inventario (Stock) */
+        .inventory-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .inventory-table th, .inventory-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .stock-bajo {
+            color: red;
+            font-weight: bold;
+        }
+        
+        /* Navegación del Administrador (Reutilizada) */
+        .admin-navbar {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-navbar nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .admin-navbar nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        .admin-navbar nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 0.75rem;
+            transition: color 0.3s;
+        }
+        
+        .admin-navbar nav ul li a:hover, .admin-navbar nav ul li a.active {
+            color: var(--color-acento);
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <header class="admin-navbar">
+        <div class="logo">
+            <span>⚙️ Panel Administrativo</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="admin_dashboard.html">Inicio</a></li>
+                <li><a href="admin_gestion_deportiva.html">Gestión Inscripciones</a></li>
+                <li><a href="admin_finanzas.html">Finanzas y Pagos</a></li>
+                <li><a href="admin_inventario.html" class="active">Inventario y Tienda</a></li>
+                <li><a href="admin_usuarios.html">Usuarios y Roles</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="admin-content-full">
+        <div class="section-header">
+            <h1>Gestión de Inventario y Pedidos</h1>
+            <button class="btn-action" style="padding: 10px 20px;"><i class="fas fa-plus"></i> Añadir Nuevo Producto</button>
+        </div>
+        <p style="margin-bottom: 2rem;">Control de stock y procesamiento de pedidos realizados a través del portal.</p>
+
+        <div class="management-grid">
+            
+            <div class="panel-widget">
+                <h3><i class="fas fa-shopping-basket"></i> Pedidos Pendientes (7)</h3>
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>ID Pedido</th>
+                            <th>Cliente</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#00105</td>
+                            <td>Ana Gómez</td>
+                            <td>$55.00</td>
+                            <td><span style="color: #D8591B;">Pendiente Envío</span></td>
+                        </tr>
+                        <tr>
+                            <td>#00104</td>
+                            <td>Pedro S.</td>
+                            <td>$30.00</td>
+                            <td><span style="color: #4CAF50;">Entregado</span></td>
+                        </tr>
+                        <tr>
+                            <td>#00103</td>
+                            <td>Elena M.</td>
+                            <td>$100.00</td>
+                            <td><span style="color: #D8591B;">Pendiente Envío</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="#" style="color: var(--color-primario); font-weight: bold;">Ver Todos los Pedidos</a>
+                </div>
+            </div>
+            
+            <div class="panel-widget">
+                <h3><i class="fas fa-warehouse"></i> Nivel de Stock</h3>
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Talla</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Uniforme Local</td>
+                            <td>M</td>
+                            <td>12</td>
+                            <td>Normal</td>
+                        </tr>
+                        <tr>
+                            <td>Uniforme Local</td>
+                            <td>XL</td>
+                            <td><span class="stock-bajo">4</span></td>
+                            <td>Stock Bajo</td>
+                        </tr>
+                         <tr>
+                            <td>Sudadera Club</td>
+                            <td>S</td>
+                            <td>25</td>
+                            <td>Normal</td>
+                        </tr>
+                        <tr>
+                            <td>Balón de Entrenamiento</td>
+                            <td>N.5</td>
+                            <td><span class="stock-bajo">8</span></td>
+                            <td>Stock Bajo</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Tutores | Academia de Fútbol</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos específicos del portal del tutor (Manteniendo la consistencia) */
+        .tutor-navbar {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tutor-navbar nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tutor-navbar nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        .tutor-navbar nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 0.75rem;
+            transition: color 0.3s;
+        }
+        
+        .tutor-navbar nav ul li a:hover, .tutor-navbar nav ul li a.active {
+            color: var(--color-acento);
+        }
+        
+        .tutor-welcome {
+            padding: 5rem 5%;
+            text-align: center;
+            background-color: white;
+        }
+
+        .tutor-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 30px;
+            padding: 3rem 5%;
+        }
+
+        .tutor-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            border-top: 5px solid var(--color-acento);
+        }
+        
+        .tutor-card i {
+            font-size: 3rem;
+            color: var(--color-acento);
+            margin-bottom: 1rem;
+        }
+        
+        .tutor-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Estilo para los botones pequeños de la tarjeta */
+        .btn-card-small {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.95rem;
+            display: block;
+            width: 100%;
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <header class="tutor-navbar">
+        <div class="logo">
+            <span>⚽ Portal de Tutores</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="portal_tutor.html" class="active">Inicio</a></li> 
+                <li><a href="perfil_jugador.html">Perfil y Progreso</a></li>
+                <li><a href="pagos.html">Pagos y Facturas</a></li>
+                <li><a href="tienda.html">Tienda de Uniformes</a></li>
+                <li><a href="horarios_torneos.html">Horarios y Torneos</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Salir</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="tutor-welcome">
+        <h1>¡Bienvenido, Ana García!</h1> <p>Aquí puedes gestionar la información de tus hijos y acceder a los servicios de la Academia.</p>
+    </div>
+
+    <div class="tutor-cards">
+        
+        <div class="tutor-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>Perfil y Progreso</h3>
+            <p>Consulta las evaluaciones, ascensos y el progreso deportivo de tu hijo.</p>
+            <a href="perfil_jugador.html" class="btn-action btn-card-small">Ver Perfil</a>
+        </div>
+        
+        <div class="tutor-card">
+            <i class="fas fa-file-invoice-dollar"></i>
+            <h3>Pagos y Facturas</h3>
+            <p>Revisa tu estado de cuenta y descarga facturas electrónicas.</p>
+            <a href="pagos.html" class="btn-action btn-card-small">Gestionar</a>
+        </div>
+
+        <div class="tutor-card">
+            <i class="fas fa-shopping-basket"></i>
+            <h3>Tienda de Uniformes</h3>
+            <p>Accede a la tienda virtual para adquirir equipo oficial del club.</p>
+            <a href="tienda.html" class="btn-action btn-card-small">Ir a la Tienda</a>
+        </div>
+
+        <div class="tutor-card">
+            <i class="fas fa-calendar-alt"></i>
+            <h3>Horarios y Torneos</h3>
+            <p>Consulta el calendario de entrenamientos, partidos y torneos.</p>
+            <a href="#" class="btn-action btn-card-small">Ver Calendario</a>
+        </div>
+
+    </div>
+</body>
+</html>
